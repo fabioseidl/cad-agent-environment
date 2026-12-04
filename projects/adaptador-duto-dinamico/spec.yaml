@@ -1,0 +1,52 @@
+# Adaptador Duto Dinamico - machine-checkable part of the project brief.
+# `cad check adaptador-duto-dinamico` verifies the built model against this file.
+name: adaptador-duto-dinamico
+units: mm
+
+# PETG for heat resistance on portable AC exhaust (ABS/ASA also suitable).
+material:
+  name: petg
+
+exports: [step, stl, 3mf]
+
+requirements:
+  - R1: 3-module aerodynamic duct adapter for a 150 mm portable AC exhaust hose
+        (HQ 8500), transitioning smoothly from round 150 mm to a flattened
+        250 x 60 mm section and back to round 150 mm.
+  - R2: modulo-1-mangueira has a 38 mm deep collar with left-hand internal
+        helical thread (major dia 151.5 mm, pitch 8 mm, depth 1.6 mm), 2 mm
+        entry chamfer, 90-deg transition curve (160 mm X, -50 mm Z), and
+        12 mm reinforced female socket.
+  - R3: modulo-2-central is an 80 mm straight flattened duct (250 x 60 mm outer,
+        R25 corners, 2.4 mm wall) with 12 mm male tenons on both ends.
+  - R4: modulo-3-janela has a 12 mm reinforced female socket, 90-deg transition
+        curve (160 mm X, +50 mm Z), and 35 mm slightly tapered smooth male
+        spigot (149.65 mm to 149.25 mm OD) for the 150 mm window kit port.
+  - R5: All 3 modules are watertight single solids with 2.4 mm nominal walls
+        and 0.25 mm glue clearance on the modular sockets.
+
+checks:
+  tolerance_mm: 0.1
+  parts:
+    modulo-1-mangueira:
+      # X: from -(R_collar + 0.3 lip) (-78.45) to +160 + 12 = 250.45 mm
+      # Y: max width = 250 + 2*1.6 (flange) = 253.2 mm
+      # Z: from -50 - 30 - 1.6 (-81.6) to +38 = 119.6 mm
+      bbox_mm: {x: 250.45, y: 253.2, z: 119.6}
+      volume_mm3: [281000, 311000]
+      watertight: true
+      solids: 1
+    modulo-2-central:
+      # X: 80 + 2*12 = 104 mm; Y: 250 mm; Z: 60 mm
+      bbox_mm: {x: 104.0, y: 250.0, z: 60.0}
+      volume_mm3: [119000, 132000]
+      watertight: true
+      solids: 1
+    modulo-3-janela:
+      # X: from -R_collar (-77.225) to +160 + 12 = 249.225 mm
+      # Y: max width = 250 + 2*1.6 (flange) = 253.2 mm
+      # Z: from -35 to +50 + 30 + 1.6 (+81.6) = 116.6 mm
+      bbox_mm: {x: 249.225, y: 253.2, z: 116.6}
+      volume_mm3: [256000, 283000]
+      watertight: true
+      solids: 1

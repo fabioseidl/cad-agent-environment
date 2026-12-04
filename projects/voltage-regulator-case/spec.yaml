@@ -1,0 +1,39 @@
+# Voltage Regulator Case - machine-checkable part of the project brief.
+# `cad check voltage-regulator-case` verifies the built model against this file.
+name: voltage-regulator-case
+units: mm
+
+# PETG, not PLA: meant for a car, where PLA softens on a hot day.
+material:
+  name: petg
+
+exports: [step, stl, 3mf]
+
+requirements:
+  - R1: encloses the LM2596 + LED voltmeter board (approx. 66 x 38.5 mm, 13 mm
+        of components above the board, solder joints below)
+  - R2: base + screw-on lid; 4 x M2 screws into M2 heat-set inserts, through
+        the board's corner holes, clamp board and lid together
+  - R3: lid openings over the display, the trimpot, the push button and the
+        4 terminal screws
+  - R4: wire entry notches in both short walls, in front of the terminal blocks
+  - R5: no case mounting features; each part prints without supports
+
+checks:
+  tolerance_mm: 0.1
+  parts:
+    base:
+      # 66 x 38.5 board + 0.5 clearance + 2 mm walls; height = floor 2 +
+      # standoff 4 + PCB 1.6 + 13 component space - 0.2 lid gap
+      bbox_mm: {x: 71, y: 43.5, z: 20.4}
+      # first build 13869 mm^3, +/-5%: catches a lost standoff, insert hole or notch
+      volume_mm3: [13180, 14560]
+      watertight: true
+      solids: 1
+    lid:
+      # 2 mm plate + 13 mm pillars down to the board top
+      bbox_mm: {x: 71, y: 43.5, z: 15}
+      # first build 6173 mm^3, +/-5%: catches a lost pillar or opening
+      volume_mm3: [5860, 6480]
+      watertight: true
+      solids: 1

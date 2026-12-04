@@ -1,0 +1,47 @@
+# Car Radio Switch Panel - machine-checkable part of the project brief.
+# `.agents/tools/cad check car-radio-switch-panel` verifies the model against this.
+name: car-radio-switch-panel
+units: mm
+
+# PETG, not PLA: PLA softens around 55-60 C, which a parked car's dash exceeds.
+material:
+  name: petg
+
+exports: [step, stl, 3mf]
+
+requirements:
+  - R1: fills a single-DIN radio opening (ISO 7736 cutout 182 x 53 mm)
+  - R2: holds 2 toggle switches with flip-up safety covers (M12 thread, panel <= 4 mm)
+  - R3: holds 2 round nut-mount USB sockets (5.5 x 13 mm USB opening)
+  - R4: houses a LilyGO T-2CAN (91 x 39 x 18) and a 22 x 17 mm regulator
+  - R5: diagonal speed-line pattern on the front face
+  - R6: module removable without tools other than 2 x 2 mm hex keys, locked by
+        snap latches while installed
+  - R7: split into parts that each print flat without supports; joined with
+        M2 / M4 heat-set inserts and screws
+
+checks:
+  tolerance_mm: 0.1
+  parts:
+    sleeve:
+      # 181 x 52 tube through a 182 x 53 cutout, 186 x 57 front flange.
+      bbox_mm: {x: 186, y: 140, z: 57}
+      volume_mm3: [170000, 183000]
+      watertight: true
+      solids: 1
+    face_plate:
+      # 190 x 60 bezel; y = 4.5 plate + 9 insert bosses.
+      bbox_mm: {x: 190, y: 13.5, z: 60}
+      volume_mm3: [40500, 42500]   # tight, so a lost hole or groove cut shows up
+      watertight: true
+      solids: 1
+    tray:
+      # must fit inside the 176 x 47 sleeve bore (hooks stick out into the windows)
+      bbox_mm: {x: [175, 178], z: [10, 47]}
+      volume_mm3: [52000, 56500]
+      watertight: true
+      solids: 1
+    pcb_clips:
+      # 4 separate clips by design (print all 4 from the one file)
+      watertight: true
+      solids: 4
